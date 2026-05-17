@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מירי פרץ | קורות חיים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #EBF0F6;
+      --ink:       #1A2840;
+      --ink-soft:  #3D5068;
+      --ink-muted: #7A8FA8;
+      --accent:    #3468A3;
+      --accent-lt: #5C8EC8;
+      --accent-pale: #D6E4F3;
+      --border:    #C4D3E4;
+      --sidebar:   #DDE6F1;
+      --white:     #FFFFFF;
+      --radius:    16px;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Assistant', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ─── LAYOUT ────────────────────────────────────────────── */
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 44px 20px 72px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow:
+        0 1px 3px rgba(26,40,64,.05),
+        0 8px 24px rgba(26,40,64,.09),
+        0 32px 72px rgba(26,40,64,.07);
+      overflow: hidden;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────────── */
+    .header {
+      background: var(--ink);
+      color: var(--white);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle decorative blobs */
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,104,163,.35) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: 30%;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(92,142,200,.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* ── Photo in header ── */
+    .header-photo {
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-ring {
+      position: relative;
+      width: 138px; height: 138px;
+    }
+
+    .photo-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 120deg,
+        var(--accent-lt) 0%,
+        rgba(255,255,255,.35) 35%,
+        var(--accent) 65%,
+        var(--accent-lt) 100%
+      );
+    }
+
+    .photo-ring img {
+      width: 138px; height: 138px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+      position: relative;
+      z-index: 1;
+      border: 3px solid var(--ink);
+    }
+
+    /* ── Header text ── */
+    .header-text {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+
+    .header-eyebrow {
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent-lt);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .header-name {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: -.01em;
+    }
+
+    .header-title {
+      font-size: .97rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.72);
+      margin-bottom: 20px;
+      letter-spacing: .01em;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.82);
+      font-weight: 400;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .contact-item:hover { color: var(--accent-lt); }
+
+    .contact-icon {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.07);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── BODY GRID ──────────────────────────────────────────── */
+    .body-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+    }
+
+    /* ─── MAIN ───────────────────────────────────────────────── */
+    .main {
+      padding: 40px 44px;
+      border-left: 1px solid var(--border);
+    }
+
+    .section { margin-bottom: 40px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .section-label-bar {
+      width: 4px;
+      height: 22px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-lt));
+      flex-shrink: 0;
+    }
+
+    .section-label h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: .01em;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Summary */
+    .summary-text {
+      font-size: .92rem;
+      line-height: 1.9;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+
+    /* Timeline */
+    .timeline { position: relative; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      right: 10px;
+      width: 1.5px;
+      bottom: 6px;
+      background: linear-gradient(to bottom, var(--accent) 0%, var(--border) 100%);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 18px;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--accent);
+      margin-top: 3px;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .timeline-dot-inner {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .job-title {
+      font-size: .98rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .job-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    .job-company {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .job-date {
+      font-size: .76rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    .job-date::before { content: '· '; color: var(--border); }
+
+    .job-bullets {
+      list-style: none;
+      padding: 0;
+    }
+    .job-bullets li {
+      font-size: .84rem;
+      line-height: 1.72;
+      color: var(--ink-soft);
+      font-weight: 400;
+      padding-right: 13px;
+      position: relative;
+      margin-bottom: 3px;
+    }
+    .job-bullets li::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 9px;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--accent-lt);
+    }
+
+    /* ─── SIDEBAR ────────────────────────────────────────────── */
+    .sidebar {
+      padding: 40px 28px;
+      background: var(--sidebar);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .sidebar-section {}
+
+    .sidebar-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-label-bar {
+      width: 3px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .sidebar-label h3 {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: .01em;
+    }
+
+    /* Skills tags */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 100px;
+      font-size: .76rem;
+      font-weight: 600;
+      line-height: 1.5;
+      font-family: 'Assistant', sans-serif;
+    }
+    .skill-tag.primary {
+      background: var(--ink);
+      color: rgba(255,255,255,.92);
+    }
+    .skill-tag.secondary {
+      background: var(--accent-pale);
+      color: var(--accent);
+      border: 1px solid rgba(52,104,163,.2);
+    }
+    .skill-tag.tertiary {
+      background: rgba(26,40,64,.06);
+      color: var(--ink-soft);
+      border: 1px solid rgba(26,40,64,.12);
+    }
+
+    /* Languages */
+    .lang-list { display: flex; flex-direction: column; gap: 13px; }
+
+    .lang-name {
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .lang-level {
+      font-size: .71rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    .lang-bar {
+      height: 4px;
+      border-radius: 100px;
+      background: rgba(26,40,64,.1);
+      overflow: hidden;
+    }
+    .lang-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(to left, var(--accent), var(--accent-lt));
+    }
+
+    /* Edu cards */
+    .edu-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 9px;
+      border-right: 3px solid var(--accent);
+      box-shadow: 0 1px 3px rgba(26,40,64,.07);
+    }
+    .edu-card:last-child { margin-bottom: 0; }
+
+    .edu-title {
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .edu-sub {
+      font-size: .74rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .edu-date {
+      font-size: .71rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .header  { animation: fadeUp .55s ease both; }
+    .sidebar { animation: fadeUp .55s .08s ease both; }
+    .main    { animation: fadeUp .55s .16s ease both; }
+
+    .timeline-item { opacity: 0; animation: fadeUp .45s ease both; }
+    .timeline-item:nth-child(1) { animation-delay: .25s; }
+    .timeline-item:nth-child(2) { animation-delay: .35s; }
+    .timeline-item:nth-child(3) { animation-delay: .45s; }
+    .timeline-item:nth-child(4) { animation-delay: .55s; }
+    .timeline-item:nth-child(5) { animation-delay: .65s; }
+    .timeline-item:nth-child(6) { animation-delay: .75s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 760px) {
+      .page-wrap { padding: 0; }
+      .card { border-radius: 0; box-shadow: none; }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 24px;
+        gap: 20px;
+      }
+
+      .body-grid { grid-template-columns: 1fr; }
+
+      .sidebar {
+        order: -1;
+        padding: 28px 24px;
+        gap: 24px;
+      }
+
+      .main {
+        padding: 28px 24px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .header-name { font-size: 1.9rem; }
+      .photo-ring, .photo-ring img { width: 108px; height: 108px; }
+    }
+
+    /* ─── PRINT ──────────────────────────────────────────────── */
+    @media print {
+      body { background: white; }
+      .page-wrap { padding: 0; max-width: 100%; }
+      .card { box-shadow: none; border-radius: 0; }
+      .header, .sidebar, .main, .timeline-item {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+      .body-grid { grid-template-columns: 1fr 270px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="card">
+
+      <!-- ══ HEADER ══ -->
+      <header class="header">
+
+        <!-- Photo -->
+        <div class="header-photo">
+          <div class="photo-ring">
+            <img src="IMG_0599.jpg" alt="מירי פרץ" />
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="header-text">
+<h1 class="header-name">מירי פרץ</h1>
+          <p class="header-title">מפתחת למידה · פרויקטורית · אישה של אנשים</p>
+          <div class="header-contact">
+            <a href="tel:0503211996" class="contact-item">
+              <span class="contact-icon">📞</span>
+              050-3211996
+            </a>
+            <a href="mailto:miripe3@gmail.com" class="contact-item">
+              <span class="contact-icon">✉</span>
+              miripe3@gmail.com
+            </a>
+          </div>
+        </div>
+
+      </header>
+
+      <!-- ══ BODY ══ -->
+      <div class="body-grid">
+
+        <!-- ── MAIN ── -->
+        <main class="main">
+
+          <!-- Summary -->
+          <section class="section">
+            <div class="section-label">
+              <span class="section-label-bar"></span>
+              <h2>פרופיל מקצועי</h2>
+              <span class="section-line"></span>
+            </div>
+            <p class="summary-text">
+              בעלת ניסיון רב בניהול תהליכי למידה והכשרה, בניהול צוותים ובהובלת תהליכים משמעותיים. ניסיון בפיתוח תכנים ופתרונות פדגוגיים וחברתיים, ניהול קהילה והדרכה. ידע בתהליכי בירור צרכים ויכולת בהתאמה ויצירת מענים מגוונים וחדשניים. דוגלת ביחסי אנוש ותקשורת גבוהים, מסורה ומקצועית ובעלת חשיבה יצירתית גבוהה. בעלת ראייה אסתטית ועיצובית, כזו שרואה עמוק בפרטים הקטנים ורחוק למטרות והתמונה הגדולה. שואפת להצטרף לארגון שמאמין בדרך ומקדם תהליכים חברתיים עם הון אנושי משמעותי.
+            </p>
+          </section>
+
+          <!-- Experience -->
+          <section class="section">
+            <div class="section-label">
+              <span class="section-label-bar"></span>
+              <h2>ניסיון תעסוקתי</h2>
+              <span class="section-line"></span>
+            </div>
+            <div class="timeline">
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">מנהלת לקוחות והטמעה</div>
+                  <div class="job-meta">
+                    <span class="job-company">Safe School</span>
+                    <span class="job-date">2024 – היום</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>ניהול לקוחות – ליווי והטמעת תוכניות חינוך בבתי ספר ברחבי הארץ</li>
+                    <li>פיתוח והחזקת קשר שוטף מול מנהלי בתי ספר, יועצות וצוותים חינוכיים; כולל הדרכות ופגישות הטמעה</li>
+                    <li>אבחון צרכים ואתגרים העולים מהשטח ובניית תהליכי עבודה והטמעה שנתיים בהתאם</li>
+                    <li>אחריות על חיבור צרכי השטח למחלקת התוכן – ביצוע מחקר משתמשים איכותני ותרגום צרכים לפיתוח תוכן</li>
+                    <li>שותפות במחלקת תוכן כולל כתיבת תוכן והפקה</li>
+                    <li>ליווי והכשרת עובדים חדשים, בניית סדנאות מקצועיות וכתיבת נהלי עבודה</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">מפתחת למידה</div>
+                  <div class="job-meta">
+                    <span class="job-company">IGS – ייעוץ למידה פרסונלי</span>
+                    <span class="job-date">2022–2024</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>פיתוח הכשרות ופתרונות למידה עבור ארגונים ועסקים – עבודה ישירה מול לקוחות עסקיים</li>
+                    <li>ניתוח צרכים, איתור פערי ידע והתאמת פתרונות למידה והדרכה</li>
+                    <li>אפיון ופיתוח תוצרי למידה דיגיטליים ומסורתיים – מערכי לימוד, סדנאות, משחקי למידה ותוצרים גרפיים</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">רכזת הדרכה</div>
+                  <div class="job-meta">
+                    <span class="job-company">התנועה החדשה – תנועת נוער</span>
+                    <span class="job-date">2022</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>ניהול הדרכה בפרויקט 'הבוסתן' – הפקת תוכנית הדרכה חינוכית שנתית בנושא קיימות וחקלאות</li>
+                    <li>ניהול סמינר הכשרה – אחריות על הקו החינוכי, כתיבת התוכן מקצה לקצה וניהול צוות ההדרכה</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">ניהול אירוח וחווית אורח</div>
+                  <div class="job-meta">
+                    <span class="job-company">Bellboy Group</span>
+                    <span class="job-date">2021–2022</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>ניהול מחלקת אירוח במסעדה – תהליך קבלת האורחים וניהול עובדי המחלקה</li>
+                    <li>טיפול במשובים, מענה ברשתות חברתיות וקידום אירועים</li>
+                    <li>ניהול משמרת – ניהול הצוות והמטבח ופתרון בעיות במצבי לחץ</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">מדריכה חברתית – גרעין נח"ל</div>
+                  <div class="job-meta">
+                    <span class="job-company">התנועה החדשה – תנועת נוער</span>
+                    <span class="job-date">2020–2021</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>ליווי תהליך שנתי של חיילי גרעין נח"ל – ליווי אישי, קבוצתי ורגשי ובניית תוכן והדרכה</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">רכזת נוער וקהילה</div>
+                  <div class="job-meta">
+                    <span class="job-company">מ.א לב השרון – עין שריד</span>
+                    <span class="job-date">2019–2020</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>ניהול ותפעול כלל פעילויות הנוער בישוב – אירועים, סמינרים ותהליכים קבוצתיים</li>
+                    <li>הובלת צוות הדרכה יישובי והכשרתו, כולל בניית מערכי הדרכה למגוון גילאים</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Military -->
+          <section class="section">
+            <div class="section-label">
+              <span class="section-label-bar"></span>
+              <h2>שירות צבאי</h2>
+              <span class="section-line"></span>
+            </div>
+            <div class="timeline">
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">מפיקת דיגיטל</div>
+                  <div class="job-meta">
+                    <span class="job-company">חיל החינוך והנוער</span>
+                    <span class="job-date">2017–2018</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>הקמת מדור דיגיטל והובלת פרויקטים של חידוש דיגיטלי של מערכות חינוכיות</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">חיילת במסלול הנח"ל</div>
+                  <div class="job-meta">
+                    <span class="job-company">בני המושבים</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>ריכוז והנחיית מועצת נוער – הדרכה וליווי</li>
+                    <li>ניהול סמינרים וטיולים – כתיבת תוכן, הדרכה וניהול</li>
+                    <li>הובלת תהליך גיוס למסלול הנח"ל, ליווי מקצועי ואישי</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+                <div>
+                  <div class="job-title">שנת שירות</div>
+                  <div class="job-meta">
+                    <span class="job-company">מ.א חוף אשקלון – בני המושבים</span>
+                    <span class="job-date">2014–2015</span>
+                  </div>
+                  <ul class="job-bullets">
+                    <li>הדרכת נוער בסיכון ונוער נורמטיבי וליווי אישי ורגשי</li>
+                    <li>הובלה וריכוז פעילות שוטפת, יישובים ומועצתית – הפקת טיולים ואירועים ופיתוח הדרכה</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </main>
+
+        <!-- ── SIDEBAR ── -->
+        <aside class="sidebar">
+
+          <!-- Education -->
+          <div class="sidebar-section">
+            <div class="sidebar-label">
+              <span class="sidebar-label-bar"></span>
+              <h3>השכלה</h3>
+            </div>
+            <div class="edu-card">
+              <div class="edu-title">B.A. בתקשורת ובסוציולוגיה ואנתרופולוגיה</div>
+              <div class="edu-sub">מסלול 'חקר חברה דיגיטלית' · ציון 93</div>
+              <div class="edu-date">2020–2023</div>
+            </div>
+          </div>
+
+          <!-- Internship -->
+          <div class="sidebar-section">
+            <div class="sidebar-label">
+              <span class="sidebar-label-bar"></span>
+              <h3>התמחות</h3>
+            </div>
+            <div class="edu-card">
+              <div class="edu-title">ארגון הופמן קופמן</div>
+              <div class="edu-sub">הקמת קהילת בוגרים, פיתוח תכנים ותוכנית נוער</div>
+              <div class="edu-date">2022–2023</div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="sidebar-section">
+            <div class="sidebar-label">
+              <span class="sidebar-label-bar"></span>
+              <h3>מיומנויות</h3>
+            </div>
+            <div class="skills-list">
+              <span class="skill-tag primary">פיתוח למידה</span>
+              <span class="skill-tag primary">ניהול לקוחות</span>
+              <span class="skill-tag primary">ניהול צוותים</span>
+              <span class="skill-tag primary">כתיבת תוכן</span>
+              <span class="skill-tag secondary">Canva</span>
+              <span class="skill-tag secondary">Photoshop</span>
+              <span class="skill-tag secondary">Premiere</span>
+              <span class="skill-tag secondary">VideoPad</span>
+              <span class="skill-tag secondary">CRM / Monday</span>
+              <span class="skill-tag tertiary">Python</span>
+              <span class="skill-tag tertiary">ניתוח דאטה</span>
+              <span class="skill-tag tertiary">Microsoft Office</span>
+              <span class="skill-tag tertiary">ידע גרפי</span>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="sidebar-section">
+            <div class="sidebar-label">
+              <span class="sidebar-label-bar"></span>
+              <h3>שפות</h3>
+            </div>
+            <div class="lang-list">
+              <div class="lang-item">
+                <div class="lang-name">
+                  עברית <span class="lang-level">שפת אם</span>
+                </div>
+                <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+              </div>
+              <div class="lang-item">
+                <div class="lang-name">
+                  אנגלית <span class="lang-level">רמה טובה מאוד</span>
+                </div>
+                <div class="lang-bar"><div class="lang-bar-fill" style="width:80%"></div></div>
+              </div>
+              <div class="lang-item">
+                <div class="lang-name">
+                  ערבית <span class="lang-level">רמה בסיסית</span>
+                </div>
+                <div class="lang-bar"><div class="lang-bar-fill" style="width:28%"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div><!-- /body-grid -->
+
+    </div><!-- /card -->
+  </div><!-- /page-wrap -->
+</body>
+</html>
